@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <title>Grade Calculator</title>
+</head>
+
+<body>
+    <h1>โปรแกรมคำนวณเกรด</h1>
+
+    <script>
+        // รับคะแนนจากผู้ใช้
+        let score1 = parseFloat(prompt("Knowledge score:", "40"));
+        let score2 = parseFloat(prompt("Skill score:", "30"));
+        let score3 = parseFloat(prompt("Attitude score:", "30"));
+
+        // คำนวณผลรวม
+        let total = score1 + score2 + score3;
+        let grade = "";
+
+        // เงื่อนไขการให้เกรด
+        if (total >= 80) {
+            grade = "A";
+        } else if (total >= 70) {
+            grade = "B";
+        } else if (total >= 60) {
+            grade = "C";
+        } else if (total >= 50) {
+            grade = "D";
+        } else {
+            grade = "ตก";
+        }
+       // alert('เกรดที่ได้ : '+ grade)
+
+        // แสดงผลบนหน้าเว็บ ค่อยเติมทีหลัง
+        document.write("<p>คะแนนวิชา 1: " + score1 + "</p>");
+        document.write("<p>คะแนนวิชา 2: " + score2 + "</p>");
+        document.write("<p>คะแนนวิชา 3: " + score3 + "</p>");
+        document.write("<p><b>คะแนนรวม: " + total + "</b></p>");
+        document.write("<h2>เกรดที่ได้: " + grade + "</h2>");
+    </script>
+</body>
+
+</html>
