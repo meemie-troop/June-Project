@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <title>Pass / Fail</title>
+</head>
+
+<body>
+    <h1>โปรแกรมบอกผลสอบผ่าน/ไม่ผ่าน</h1>
+    <p>เปิด Console เพื่อดูผลลัพธ์</p>
+
+    <script>
+        // ตั้งค่าคะแนน (ปรับค่าได้)
+        let score = 45;
+
+        // ถ้าอยากรับค่าจากผู้ใช้ ให้เอา // ออกบรรทัดด้านล่าง
+        score = Number(prompt("กรอกคะแนน (0-100):", "60"));
+
+        console.log("คะแนน:", score);
+
+        if (score >= 50) {
+            console.log("ผลลัพธ์: สอบผ่าน 🎉");
+            alert("สอบผ่าน 🎉");
+        } else {
+            console.log("ผลลัพธ์: สอบไม่ผ่าน ❌");
+            alert("สอบไม่ผ่าน ❌");
+        }
+    </script>
+</body>
+
+</html>

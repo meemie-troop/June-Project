@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grade Calculator • เวิร์กช็อป JavaScript เบื้องต้น</title>
+    <style>
+        :root {
+            --bg: #0f1226;
+            --card: #1b1f3a;
+            --accent: #7aa2ff;
+            --accent-2: #6ee7b7;
+            --text: #e8ebff;
+            --muted: #9aa3b2;
+            --danger: #ff7a7a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Tahoma", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(1200px 600px at 10% 10%, #203 0%, transparent 60%),
+                radial-gradient(1200px 800px at 90% 20%, #042c54 0%, transparent 60%),
+                linear-gradient(180deg, #0b0f22, #0e1330 60%, #0a0d20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: min(720px, 100%);
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card__header {
+            padding: 28px 28px 16px;
+            background:
+                linear-gradient(90deg, rgba(122, 162, 255, .15), rgba(110, 231, 183, .12));
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(20px, 2.2vw, 28px);
+            letter-spacing: .2px;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card__body {
+            padding: 22px 28px;
+        }
+
+        .tips {
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px dashed rgba(255, 255, 255, .14);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .results {
+            margin-top: 10px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #11152b;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            font-size: 15px;
+        }
+
+        .row:last-child {
+            border-bottom: 0;
+        }
+
+        .label {
+            width: 140px;
+            color: var(--muted);
+        }
+
+        .value {
+            font-weight: 600;
+        }
+
+        .total {
+            color: var(--accent);
+        }
+
+        .grade {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            background: linear-gradient(90deg, rgba(122, 162, 255, .15), rgba(110, 231, 183, .15));
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .fail {
+            color: var(--danger);
+            background: rgba(255, 122, 122, .12);
+            border-color: rgba(255, 122, 122, .25);
+        }
+
+        .footer {
+            padding: 16px 28px 24px;
+            color: var(--muted);
+            font-size: 12.5px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .kbd {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-bottom-width: 2px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #cfd6ff;
+            background: rgba(255, 255, 255, .05);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card" aria-labelledby="title">
+        <header class="card__header">
+            <h1 id="title">Grade Calculator</h1>
+            <p class="subtitle">ป้อนคะแนน 3 วิชา → ระบบจะรวมคะแนนและคำนวณเกรดให้ (A/B/C/D/ตก)</p>
+        </header>
+
+        <section class="card__body">
+            <p class="tips">เคล็ดลับ: กด <span class="kbd">F5</span> หรือ <span class="kbd">Ctrl/⌘ + R</span>
+                เพื่อเริ่มใหม่ • ช่วงคะแนนที่แนะนำ 0–100 ต่อวิชา</p>
+
+            <script>
+                // รับคะแนน 3 รายวิชา (ใช้ prompt แบบเรียบง่าย)
+                let s1 = parseFloat(prompt("กรอกคะแนนวิชาที่ 1:", "0"));
+                let s2 = parseFloat(prompt("กรอกคะแนนวิชาที่ 2:", "0"));
+                let s3 = parseFloat(prompt("กรอกคะแนนวิชาที่ 3:", "0"));
+
+                // รวมคะแนน
+                let total = s1 + s2 + s3;
+                let grade = "";
+
+                // เงื่อนไขตัดเกรดตามคะแนนรวม
+                if (total >= 80) grade = "A";
+                else if (total >= 70) grade = "B";
+                else if (total >= 60) grade = "C";
+                else if (total >= 50) grade = "D";
+                else grade = "ตก";
+
+                // แสดงผลบนหน้าเว็บด้วย document.write (ยังไม่ใช้ DOM ขั้นสูง)
+                document.write(`
+          <div class="results" role="region" aria-label="ผลลัพธ์การคำนวณ">
+            <div class="row"><div class="label">วิชาที่ 1</div><div class="value">${s1}</div></div>
+            <div class="row"><div class="label">วิชาที่ 2</div><div class="value">${s2}</div></div>
+            <div class="row"><div class="label">วิชาที่ 3</div><div class="value">${s3}</div></div>
+            <div class="row"><div class="label">คะแนนรวม</div><div class="value total">${total}</div></div>
+            <div class="grade ${grade === "ตก" ? "fail" : ""}">เกรดที่ได้: ${grade}</div>
+          </div>
+        `);
+            </script>
+        </section>
+
+        <div class="footer">
+            <span>Workshop: JavaScript Fundamentals (prompt + if-else + document.write)</span>
+            <span>เคารพการเข้าถึง: .......สีคอนทราสต์สูงและตัวอักษรอ่านง่าย</span>
+        </div>
+    </main>
+</body>
+
+</html>

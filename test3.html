@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Average Score (with prompt)</title>
+</head>
+<body>
+  <h1>โปรแกรมคิดคะแนนเฉลี่ย (รับค่าผ่าน prompt)</h1>
+
+  <script>
+    // ตัวช่วย: ฟังก์ชันห้ามใช้ตามเงื่อนไข จึงใช้ while-loop ตรวจสอบซ้ำแทน
+    // รับค่าและตรวจสอบช่วง 0-100 ทีละวิชา โดยไม่ประกาศฟังก์ชัน
+    let math = Number(prompt("กรอกคะแนน 'คณิตศาสตร์' (0-100):", "70"));
+    while (isNaN(math) || math < 0 || math > 100) {
+      alert("กรุณากรอกตัวเลขระหว่าง 0 ถึง 100");
+      math = Number(prompt("กรอกคะแนน 'คณิตศาสตร์' (0-100):", "70"));
+    }
+
+    let science = Number(prompt("กรอกคะแนน 'วิทยาศาสตร์' (0-100):", "80"));
+    while (isNaN(science) || science < 0 || science > 100) {
+      alert("กรุณากรอกตัวเลขระหว่าง 0 ถึง 100");
+      science = Number(prompt("กรอกคะแนน 'วิทยาศาสตร์' (0-100):", "80"));
+    }
+
+    let english = Number(prompt("กรอกคะแนน 'ภาษาอังกฤษ' (0-100):", "90"));
+    while (isNaN(english) || english < 0 || english > 100) {
+      alert("กรุณากรอกตัวเลขระหว่าง 0 ถึง 100");
+      english = Number(prompt("กรอกคะแนน 'ภาษาอังกฤษ' (0-100):", "90"));
+    }
+
+    // คำนวณผลรวมและค่าเฉลี่ย
+    let sum = math + science + english;
+    let average = sum / 3;
+
+    // แปลงทศนิยมให้สวยงาม
+    let averageRounded = Math.round(average * 100) / 100; // ปัดทศนิยม 2 ตำแหน่ง
+
+    // แสดงผลบนหน้าเว็บ (ยังไม่ใช้ DOM ขั้นสูง)
+    document.write("<p>คณิตศาสตร์: " + math + "</p>");
+    document.write("<p>วิทยาศาสตร์: " + science + "</p>");
+    document.write("<p>ภาษาอังกฤษ: " + english + "</p>");
+    document.write("<p>ผลรวม: " + sum + "</p>");
+    document.write("<p><strong>ค่าเฉลี่ย: " + averageRounded + "</strong></p>");
+  </script>
+</body>
+</html>

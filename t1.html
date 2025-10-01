@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<head>
+
+</head>
+<body>
+
+<button onclick="setMood('happy')">😊</button>
+<button onclick="setMood('neutral')">😐</button>
+<button onclick="setMood('sad')">😢</button>
+<p id="moodText">How are you feeling today ?</p>
+
+<script>
+    function setMood(mood) {
+        const text = document.getElementById("moodText");
+        if (mood === "happy") {
+            text.innerText = "You're feeling happy!";
+            document.body.style.backgroundColor = "#ffeaa7";
+        } else if (mood === "neutral") {
+            text.innerText = "You're feeling okay.";
+            document.body.style.backgroundColor = "#dfe6e9";
+        } else {
+            text.innerText = "You're feeling sad.";
+            document.body.style.backgroundColor = "#74b9ff";
+        }
+    }
+</script>
+
+
+</body>
